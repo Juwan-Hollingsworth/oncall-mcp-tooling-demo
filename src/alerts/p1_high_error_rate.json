@@ -1,0 +1,35 @@
+{
+  "routing_key": "srv-checkout-integration-key",
+  "event_action": "trigger",
+  "dedup_key": "checkout-service-5xx-error-rate-high",
+  "payload": {
+    "summary": "P1 CRITICAL: Checkout-Service HTTP 5xx error rate is at 14.2% (Threshold: >2.0%)",
+    "source": "kubernetes-cluster-prod",
+    "severity": "critical",
+    "timestamp": "2026-05-31T18:30:15Z",
+    "component": "checkout-service",
+    "group": "payment-gateway",
+    "class": "api_errors",
+    "custom_details": {
+      "current_error_rate": "14.2%",
+      "threshold": "2.0%",
+      "impacted_endpoints": [
+        "POST /v1/charges",
+        "POST /v1/checkout"
+      ],
+      "environment": "production",
+      "region": "us-west-2",
+      "k8s_deployment": "checkout-api-pod"
+    }
+  },
+  "links": [
+    {
+      "href": "https://datadog.example.com/dash/checkout-health",
+      "text": "View Real-Time Checkout Metrics Dashboard"
+    },
+    {
+      "href": "https://backstage.internal/docs/runbooks/checkout-5xx-triage",
+      "text": "P1 Service Runbook"
+    }
+  ]
+}

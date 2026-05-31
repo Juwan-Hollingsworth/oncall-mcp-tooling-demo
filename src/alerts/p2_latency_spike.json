@@ -1,0 +1,28 @@
+{
+  "routing_key": "srv-search-integration-key",
+  "event_action": "trigger",
+  "dedup_key": "search-catalog-p99-latency-spike",
+  "payload": {
+    "summary": "P2 WARNING: Catalog-Search p99 latency is 4,200ms (Threshold: >1,500ms)",
+    "source": "aws-cloudfront-cdn",
+    "severity": "error",
+    "timestamp": "2026-05-31T18:32:00Z",
+    "component": "catalog-search-api",
+    "group": "discovery-team",
+    "class": "performance_degradation",
+    "custom_details": {
+      "p99_latency": "4200ms",
+      "p50_latency": "310ms",
+      "threshold": "1500ms",
+      "environment": "production",
+      "database_load": "88%",
+      "cache_hit_rate": "12.4% (Dropped)"
+    }
+  },
+  "links": [
+    {
+      "href": "https://grafana.example.com/d/latency-breakdown",
+      "text": "View Grafana Latency Traces"
+    }
+  ]
+}
